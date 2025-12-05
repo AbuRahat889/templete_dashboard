@@ -3,8 +3,6 @@ import React from "react";
 import { MdOutlineArrowBackIosNew } from "react-icons/md";
 import { MdOutlineArrowForwardIos } from "react-icons/md";
 
-import { Button } from "../ui/button";
-
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -25,16 +23,18 @@ const Pagination: React.FC<PaginationProps> = ({
   };
 
   return (
-    <div className="flex justify-center items-center p-6 border-t">
-      <div className="flex items-center gap-1">
-        <Button
-          variant="default"
+    <div className="flex justify-end items-center py-6 border-t">
+      <div className="flex items-center gap-2">
+        <button
           onClick={goToPreviousPage}
           // disabled={currentPage === 1}
-          className="h-12 w-8 "
+          className="h-12  flex items-center gap-2 justify-center bg-white rounded-xl px-4"
         >
-          <MdOutlineArrowBackIosNew className="size-10 text-primaryColor" />
-        </Button>
+          <MdOutlineArrowBackIosNew className="size-4" />
+          <p className="text-sm font-semibold text-[#373E48] leading-[140%]">
+            Previous
+          </p>
+        </button>
 
         {Array.from({ length: totalPages }, (_, i) => i + 1)
           .filter(
@@ -48,31 +48,40 @@ const Pagination: React.FC<PaginationProps> = ({
               {index > 0 && array[index - 1] !== page - 1 && (
                 <span className="px-2">...</span>
               )}
-              <Button
-                variant={currentPage === page ? "default" : "outline"}
+              <button
                 onClick={() => onPageChange(page)}
-                className={`h-12 w-6 flex items-center ${
+                className={`h-12 w-10 flex justify-center items-center text-sm font-semibold ${
                   currentPage === page
-                    ? " bg-primaryColor border-2 border-primaryColor text-white rounded-xl"
-                    : "bg-white text-black border-2 border-primaryColor rounded-xl"
+                    ? " bg-[#7841ff]  text-white rounded-xl"
+                    : "bg-white text-[#636f85] rounded-xl"
                 }`}
               >
                 {page}
-              </Button>
+              </button>
             </React.Fragment>
           ))}
 
-        <Button
-          variant="default"
+        <button
           onClick={goToNextPage}
           // disabled={currentPage === 1}
-          className="h-12 w-8 "
+          className="h-12  flex items-center gap-2 justify-center bg-white rounded-xl px-4"
         >
-          <MdOutlineArrowForwardIos className="size-10 text-primaryColor" />
-        </Button>
+          <p className="text-sm font-semibold text-[#373E48] leading-[140%]">
+            Next
+          </p>
+          <MdOutlineArrowForwardIos className="size-4" />
+        </button>
       </div>
     </div>
   );
 };
 
 export default Pagination;
+
+{
+  /* <Pagination
+  currentPage={currentPage}
+  totalPages={totalPage}
+  onPageChange={onPageChange}
+/> */
+}
