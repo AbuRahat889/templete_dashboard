@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   // Check if user is authenticated (Modify this logic as per your auth system)
   const token = req.cookies.get("token")?.value; // Assuming authentication is stored in cookies
 

@@ -1,6 +1,7 @@
 // utils/handleApiResponse.ts
 
-import { toast } from "react-toastify";
+import { toast } from "sonner";
+
 
 export const handleApiResponse = async <T>(
   apiFn: (data: T) => Promise<any>,

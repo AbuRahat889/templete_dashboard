@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
   --font-arimo: "Arimo", sans-serif;
@@ -11,12 +9,6 @@ h1 {
 }
 body {
   font-family: var(--font-rubik);
-}
-
-/* pi chart  */
-.MuiChartsLegend-item {
-  font-size: 14px !important;
-  color: #667085;
 }
 
 /* Slim Scrollbar Styling */
@@ -35,43 +27,6 @@ body {
 
 .slim-scroll::-webkit-scrollbar-track {
   background-color: transparent;
-}
-
-/* tab style  */
-.ant-select-selector {
-  @apply rounded-xl px-5 py-7 border-2 border-[#D9D9D9] text-base font-medium !important;
-}
-.ant-select-arrow {
-  font-size: 15px !important;
-  color: #30373d !important;
-  margin-top: 9px !important ;
-}
-
-/* switch custom css */
-/* ant-switch css-dev-only-do-not-override-pjilya ant-switch-checked */
-.ant-switch.css-dev-only-do-not-override-pjilya {
-  height: 30px;
-  width: 50px;
-  background: #f0f0f2 !important;
-  padding-left: 50px;
-}
-.ant-switch.css-dev-only-do-not-override-pjilya.ant-switch-checked {
-  height: 30px;
-  width: 50px;
-  background: #6bafb2 !important;
-}
-.ant-switch-handle {
-  height: 20px !important;
-  width: 20px !important;
-  margin: 3px -3px;
-  /* left: 10px !important; */
-}
-
-.ant-switch-handle::before {
-  height: 20px !important;
-  width: 20px !important;
-  /* margin: 3px -3px; */
-  left: 5px;
 }
 
 @layer base {
@@ -132,9 +87,10 @@ body {
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-gray-200;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }

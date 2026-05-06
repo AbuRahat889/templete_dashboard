@@ -1,6 +1,6 @@
 import NavbarSlider from "@/components/Navbar/DashboardNavbar/NavbarSlider";
 import Navbar from "@/components/Navbar/Navbar";
-import { ToastContainer } from "react-toastify";
+import { Toaster } from "sonner";
 
 export default function RootLayout({
   children,
@@ -9,8 +9,7 @@ export default function RootLayout({
 }) {
   return (
     <main className="h-screen overflow-hidden">
-      <ToastContainer />
-
+      <Toaster />
       <div className="flex h-full">
         {/* Sidebar - fixed, no scrolling */}
         <div className="shrink-0 overflow-y-auto">

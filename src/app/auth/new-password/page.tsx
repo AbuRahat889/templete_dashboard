@@ -1,13 +1,13 @@
 "use client";
 
 import image from "@/assets/loginPage.png";
-import logo2 from "@/assets/logo.svg";
+import logo2 from "@/assets/Logo.svg";
 import { Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "sonner";
 
 const ForgotPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -68,13 +68,12 @@ const ForgotPassword = () => {
 
   return (
     <div className="flex flex-col md:flex-row w-full shadow-2xl container mx-auto">
-      <ToastContainer />
       {/* Left Section */}
       <div className="hidden md:block w-full lg:w-1/2">
         <Image
           src={image}
           alt="Fishing Trip"
-          className="h-full w-full lg:h-[100vh] object-fill"
+          className="h-full w-full lg:h-screen object-fill"
         />
       </div>
 

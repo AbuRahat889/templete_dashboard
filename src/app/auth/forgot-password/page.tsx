@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ToastContainer } from "react-toastify";
 const ForgotPassword = () => {
   // const router = useRouter();
   // const dispatch = useDispatch();
@@ -60,7 +59,6 @@ const ForgotPassword = () => {
 
   return (
     <div className="flex flex-col md:flex-row w-full shadow-2xl container mx-auto">
-      <ToastContainer />
       {/* Left Section */}
       <div className="hidden md:block w-full lg:w-1/2">
         <Image

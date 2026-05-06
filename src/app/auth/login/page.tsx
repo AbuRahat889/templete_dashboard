@@ -15,7 +15,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaCheck } from "react-icons/fa";
 import { useDispatch } from "react-redux";
-import { ToastContainer } from "react-toastify";
 
 const ForgotPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -43,7 +42,7 @@ const ForgotPassword = () => {
     const res = await handleApiResponse(
       loginFN,
       data,
-      "Login successful!asdfkljaskdj"
+      "Login successful!asdfkljaskdj",
     );
 
     if (res.success) {
@@ -53,7 +52,7 @@ const ForgotPassword = () => {
           token: res?.data?.data?.accessToken,
           user: res?.data?.data,
           isAuthenticated: true,
-        })
+        }),
       );
       router.push("/");
     }
@@ -61,7 +60,6 @@ const ForgotPassword = () => {
 
   return (
     <div className="flex flex-col md:flex-row w-full px-10 md:px-0 ">
-      <ToastContainer />
       {/* Left Section */}
       <div className="hidden md:block w-1/2 h-screen bg-[#0b1a13]">
         <Image

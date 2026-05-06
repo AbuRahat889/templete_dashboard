@@ -1,7 +1,6 @@
 import ReduxProvider from "@/redux/provider/ReduxProvider";
 import type { Metadata } from "next";
 import { Arimo, Rubik } from "next/font/google";
-import { ToastContainer } from "react-toastify";
 import "./globals.css";
 
 const arimo = Arimo({
@@ -33,7 +32,6 @@ export default function RootLayout({
         <ReduxProvider>
           <div>{children}</div>
         </ReduxProvider>
-        <ToastContainer />
       </body>
     </html>
   );
