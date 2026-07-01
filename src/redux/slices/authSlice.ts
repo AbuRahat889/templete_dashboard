@@ -8,29 +8,20 @@ export interface LoginUser {
   id: string;
   role: string;
   phone?: string;
-  avater?: string;
+  avatar?: string;
 }
 
 export interface AuthState {
   user: LoginUser | null;
   isAuthenticated: boolean;
-  // isError: boolean;
-  // loginLoading: boolean;
-  // isLoading: boolean;
-  // error: string | null;
-  token: string | null;
+  accessToken: string | null;
 }
 
 // Initial state for the auth slice
 const initialState: AuthState = {
   user: null,
+  accessToken: null,
   isAuthenticated: false,
-
-  // isError: false,
-  // loginLoading: false,
-  // isLoading: true,
-  // error: null,
-  token: null,
 };
 
 // Create the auth slice
@@ -39,20 +30,24 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setUser: (state, action: PayloadAction<AuthState>) => {
-      const { user, token: accessToken } = action.payload;
+      const { user } = action.payload;
       state.user = user;
-      state.token = accessToken;
+      state.isAuthenticated = true;
+    },
+    setAccessToken: (state, action: PayloadAction<AuthState>) => {
+      const { accessToken } = action.payload;
+      state.accessToken = accessToken;
       state.isAuthenticated = true;
     },
     logout: (state) => {
       state.user = null;
       state.isAuthenticated = false;
-      state.token = null;
+      state.accessToken = null;
     },
   },
 });
 
-export const { logout, setUser } = authSlice.actions;
+export const { logout, setUser, setAccessToken } = authSlice.actions;
 export default authSlice.reducer;
 
 // Export the AuthState type to make it available in other files
