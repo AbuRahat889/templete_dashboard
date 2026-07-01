@@ -15,7 +15,7 @@ export const baseApi = createApi({
     baseUrl: baseApiHandler(),
     prepareHeaders: (headers, { getState }) => {
       // Access the token from the Redux state
-      const token = (getState() as RootState).auth.token;
+      const token = (getState() as RootState).auth.accessToken;
 
       if (token) {
         // If token exists, add it to the Authorization header

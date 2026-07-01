@@ -49,9 +49,9 @@ const ForgotPassword = () => {
       Cookies.set("token", res?.data?.data?.accessToken);
       dispatch(
         setUser({
-          token: res?.data?.data?.accessToken,
           user: res?.data?.data,
           isAuthenticated: true,
+          accessToken: res?.data?.data?.accessToken,
         }),
       );
       router.push("/");
