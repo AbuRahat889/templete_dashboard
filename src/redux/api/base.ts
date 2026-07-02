@@ -55,7 +55,7 @@ const baseQueryWithReauth: BaseQueryFn<
 
     if (refreshResult.data) {
       const accessToken = (refreshResult.data as any).data.accessToken;
-
+ 
       api.dispatch(setAccessToken(accessToken));
 
       /**
